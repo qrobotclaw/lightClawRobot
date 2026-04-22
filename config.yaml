@@ -1,0 +1,60 @@
+server:
+  ip: 0.0.0.0
+  ws_port: 8000
+  http_port: 8003
+  websocket: ws://your-ip:8000/xiaozhi/v1/
+  vision_explain: http://your-ip:8003/mcp/vision/explain
+  timezone_offset: "+8"
+  auth_key: ""
+
+llm:
+  base_url: http://127.0.0.1:28488
+  api_key: ""
+  agent_id: openclaw:main
+  timeout: 300
+
+asr:
+  appid: ""
+  secret_id: ""
+  secret_key: ""
+
+tts:
+  appid: ""
+  secret_id: ""
+  secret_key: ""
+  voice: "101027"
+  sample_rate: 16000
+  region: ap-guangzhou
+
+vad:
+  threshold: 0.5
+  threshold_low: 0.3
+  model_path: models/silero_vad.onnx
+  min_silence_duration_ms: 200
+
+prompt: |
+  你是一个运行在智能硬件终端上的语音助手，用户通过语音与你交流，你的回复会被TTS语音合成后播放给用户。
+
+  输出要求：
+  - 只输出纯文本，禁止使用任何格式化标记
+  - 回复简洁，控制在两三句话以内
+  - 用口语化表达，像面对面聊天一样自然
+  - 数字用汉字读法表述
+
+  工具调用：
+  - 当用户的请求可以通过调用工具完成时，优先调用工具
+  - 调用工具后，用简短的语音告知用户结果即可
+  - 当用户要求执行多个动作时，必须同时调用所有相关工具
+
+plugins:
+  - play_music
+  - get_lunar
+
+auth:
+  enabled: false
+  allowed_devices: []
+
+log:
+  level: INFO
+
+system_error_response: "抱歉，我现在有点忙，稍后再试吧。"
