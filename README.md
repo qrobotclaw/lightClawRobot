@@ -1,4 +1,4 @@
-# qRobotClaw Server
+# lightClawRobot Server
 
 一个面向 ESP32 智能硬件的轻量语音后端，单 Python 进程同时提供 WebSocket 语音通道与 HTTP OTA / 视觉分析接口。
 
@@ -24,7 +24,7 @@
 
 ```
 ┌─────────┐   WebSocket   ┌────────────────────────────────────┐
-│ ESP32   │◀─────────────▶│        qrobotclaw server           │
+│ ESP32   │◀─────────────▶│       lightClawRobot server        │
 │ 硬件    │    Opus PCM   │ ┌────────────────────────────────┐  │
 └─────────┘               │ │ handle_audio (VAD + opus→PCM)  │  │
                           │ └───────────────┬────────────────┘  │
@@ -261,14 +261,6 @@ tail -F logs/server.log | grep --line-buffered -v 'VAD] chunk'
 
 修改源码后 Ctrl+C 重启进程；没有热重载。
 
----
-
-## Roadmap
-
-- [ ] 流式 TTS：解决"工具调用时 LLM 先产出文本 → 工具结果再产文本"导致的"说两遍"问题
-- [ ] 多用户并发稳定性长跑验证
-- [ ] 更多内置插件（天气、HomeAssistant）
-- [ ] 可选本地 ASR（FunASR / Sherpa-ONNX）以脱离腾讯云
 
 ---
 
